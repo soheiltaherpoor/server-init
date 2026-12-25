@@ -1,0 +1,20 @@
+name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - run: bash -n server-init.sh tests/check-packages.sh
+      - run: shellcheck -S warning server-init.sh tests/check-packages.sh
+  packages:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ["debian:12", "debian:13", "ubuntu:24.04"]
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker run --rm -v "$PWD:/src:ro" ${{ matrix.image }} bash /src/tests/check-packages.sh

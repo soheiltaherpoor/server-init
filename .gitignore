@@ -1,0 +1,5 @@
+# never commit keys, CA material or private banners
+ssh-extra/
+ssh-extra.tar.gz
+motd.txt
+*.bak*
