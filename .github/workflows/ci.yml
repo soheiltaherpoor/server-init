@@ -7,8 +7,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
-      - run: bash -n server-init.sh tests/check-packages.sh
-      - run: shellcheck -S warning server-init.sh tests/check-packages.sh
+      - run: for f in *.sh tests/*.sh; do bash -n "$f"; done
+      - run: shellcheck -S warning *.sh tests/*.sh
   packages:
     runs-on: ubuntu-24.04
     strategy:
@@ -18,3 +18,15 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: docker run --rm -v "$PWD:/src:ro" ${{ matrix.image }} bash /src/tests/check-packages.sh
+  multi-distro:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ["debian:13", "ubuntu:24.04", "rockylinux/rockylinux:9", "almalinux:10", "fedora:latest", "opensuse/tumbleweed", "archlinux:latest"]
+    steps:
+      - uses: actions/checkout@v5
+      - name: package names
+        run: docker run --rm -v "$PWD:/src:ro" ${{ matrix.image }} bash /src/tests/check-packages-multi.sh
+      - name: smoke run
+        run: docker run --rm -v "$PWD:/src:ro" ${{ matrix.image }} bash /src/tests/smoke-multi.sh

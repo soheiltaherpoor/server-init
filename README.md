@@ -6,7 +6,7 @@ One interactive script for the first setup of a Debian or Ubuntu server. Tick wh
 
 ## Run
 
-As root, on a fresh server:
+As root, on a fresh server (`sudo` is not needed: the script installs it first if it is missing):
 
 ```bash
 wget https://raw.githubusercontent.com/soheiltaherpoor/server-init/main/server-init.sh
@@ -25,6 +25,7 @@ Repositories and mirrors, upgrade and packages, hostname, static network and DNS
 
 Read this before pressing Enter through the menus.
 
+- Installs `sudo` if it is missing.
 - Adds the official main repository if none is configured (common after a DVD install).
 - Upgrades all packages and installs the ticked ones.
 - **SSH:** key only (no passwords), root by key only, X11 and agent forwarding **on**.
@@ -63,6 +64,25 @@ Empty by default. A mirror serves the images you run, so add only mirrors you tr
 - Changed files are backed up as `<file>.bak-<time>`. The log is `/var/log/server-init.log`.
 - The static network task replaces the whole network configuration and applies on reboot. It installs a `change-ip` command for later changes.
 - Removing the jailed user's name on a rerun drops the restrictions but keeps the account. Delete it with `userdel -r`.
+
+## Other distributions (experimental)
+
+`multi-distro-server-init.sh` is a separate script for Debian, Ubuntu, Rocky, AlmaLinux, RHEL, CentOS Stream, Fedora, openSUSE and Arch. It has only been tested in simulation on the non-Debian ones: use a throwaway VM with console access. Alpine and other systems without systemd are not supported.
+
+```bash
+wget https://raw.githubusercontent.com/soheiltaherpoor/server-init/main/multi-distro-server-init.sh
+bash multi-distro-server-init.sh
+```
+
+Differences outside Debian and Ubuntu:
+
+- Repository management is not available.
+- RHEL family: EPEL (and CRB) is enabled when packages, UFW or fail2ban are selected.
+- UFW replaces `firewalld`. If UFW is not packaged, `firewalld` is left as it is.
+- Static network needs NetworkManager; the step is hidden otherwise.
+- Automatic updates and the GRUB option are hidden on openSUSE and Arch. CentOS Stream applies all updates, not only security ones.
+- Arch does a full system upgrade before installing anything. After a kernel upgrade, reboot and run the script again.
+- openSUSE and Arch use the distribution's Docker packages.
 
 ## License
 

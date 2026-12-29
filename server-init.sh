@@ -4,6 +4,7 @@
 # Optional, next to this script: ssh-extra.tar.gz (CA key, principals, revoked keys, authorized_keys).
 # Asks every question first, then applies. Changed files are backed up as <file>.bak-<time>.
 set -euo pipefail
+export PATH="$PATH:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"   # plain "su" can leave out sbin
 
 TS=$(date +%Y%m%d_%H%M%S)
 DIR=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
@@ -102,6 +103,7 @@ ensure_main_repo() {
 }
 
 boot=()   # needed already while asking questions
+command -v sudo >/dev/null || boot+=(sudo)   # always, whatever is ticked later
 command -v whiptail >/dev/null || boot+=(whiptail)
 command -v ssh-keygen >/dev/null || boot+=(openssh-client)
 if [ ${#boot[@]} -gt 0 ]; then disable_cdrom; ensure_main_repo; apt-get update; apt-get install -y "${boot[@]}"; fi
