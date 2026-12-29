@@ -39,13 +39,14 @@ EL="whiptail=newt openssh-client=openssh-clients iputils-ping=iputils mtr-tiny=m
   iptables=iptables-nft fail2ban=fail2ban-server"
 case $FAMILY in
   debian) SVC=ssh; ADMGRP=sudo; MAP="" ;;
-  rhel)   MAP="$EL genisoimage=xorriso lsb-release=" ;;
-  fedora) MAP="$EL lsb-release=lsb_release" ;;
+  rhel)   MAP="$EL genisoimage=xorriso lsb-release="
+    case ${VERSION_ID%%.*} in 9) MAP+=" plocate=mlocate" ;; 10) MAP+=" iotop=iotop-c" ;; esac ;;
+  fedora) MAP="$EL lsb-release=lsb_release wget=wget2-wget iotop=iotop-c" ;;
   suse)   MAP="whiptail=newt openssh-client=openssh openssh-server=openssh iputils-ping=iputils mtr-tiny=mtr bind9-dnsutils=bind-utils \
-    fdisk=util-linux cloud-utils=growpart gnupg=gpg2 intel-microcode=ucode-intel genisoimage=mkisofs manpages=man-pages man-db=man \
+    fdisk=util-linux cloud-utils=growpart gnupg=gpg2 intel-microcode=ucode-intel genisoimage=mkisofs manpages=man-pages man-db=man iperf3=iperf \
     netcat-traditional= apt-listchanges= apt-transport-https= reportbug= locales=glibc-locale tzdata=timezone" ;;
   arch)   MAP="whiptail=libnewt openssh-client=openssh openssh-server=openssh iputils-ping=iputils mtr-tiny=mtr netcat-openbsd=openbsd-netcat \
-    netcat-traditional=gnu-netcat bind9-dnsutils=bind telnet=inetutils fdisk=util-linux cloud-utils=cloud-guest-utils \
+    netcat-traditional= rsyslog= zerofree= bind9-dnsutils=bind telnet=inetutils fdisk=util-linux cloud-utils=cloud-guest-utils \
     intel-microcode=intel-ucode genisoimage=cdrtools manpages=man-pages gdisk=gptfdisk yq=go-yq xauth=xorg-xauth \
     apt-listchanges= apt-transport-https= reportbug= locales= python3-systemd=python-systemd" ;;
 esac

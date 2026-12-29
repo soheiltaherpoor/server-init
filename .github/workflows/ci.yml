@@ -29,4 +29,5 @@ jobs:
       - name: package names
         run: docker run --rm -v "$PWD:/src:ro" ${{ matrix.image }} bash /src/tests/check-packages-multi.sh
       - name: smoke run
+        if: success() || failure()   # a wrong package name must not hide other problems
         run: docker run --rm -v "$PWD:/src:ro" ${{ matrix.image }} bash /src/tests/smoke-multi.sh
